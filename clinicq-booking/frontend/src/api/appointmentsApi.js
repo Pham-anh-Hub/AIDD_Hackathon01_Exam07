@@ -14,10 +14,11 @@ export async function fetchDoctors() {
   return parseResponse(await fetch("/api/doctors"));
 }
 
-export async function fetchAppointments({ status = "", patient = "" } = {}) {
+export async function fetchAppointments({ status = "", patient = "", specialty = "" } = {}) {
   const params = new URLSearchParams();
   if (status) params.set("status", status);
   if (patient) params.set("patient", patient);
+  if (specialty) params.set("specialty", specialty);
   const query = params.toString();
   return parseResponse(await fetch(`/api/appointments${query ? `?${query}` : ""}`));
 }
@@ -30,4 +31,45 @@ export async function createAppointment(payload) {
       body: JSON.stringify(payload),
     })
   );
+}
+
+export async function checkInAppointment(id, arrivalTime) {
+  return parseResponse(
+    await fetch(`/api/appointments/${id}/check-in`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ arrivalTime }),
+    })
+  );
+}
+
+export async function rescheduleAppointment(id, { newDate, newStartTime }) {
+  return parseResponse(
+    await fetch(`/api/appointments/${id}/reschedule`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ newDate, newStartTime }),
+    })
+  );
+}
+
+export async function fetchRescheduleHistory(id) {
+  return parseResponse(await fetch(`/api/appointments/${id}/reschedule-history`));
+}
+
+export async function completeAppointment(id, { serviceFee, discountCode }) {
+  return parseResponse(
+    await fetch(`/api/appointments/${id}/complete`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ serviceFee, discountCode }),
+    })
+  );
+}
+
+export async function fetchDoctorReport(from, to) {
+  const params = new URLSearchParams();
+  if (from) params.set("from", from);
+  if (to) params.set("to", to);
+  return parseResponse(await fetch(`/api/reports/doctors?${params.toString()}`));
 }

@@ -30,6 +30,18 @@ CREATE TABLE appointments (
   CONSTRAINT fk_appointments_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id)
 );
 
+CREATE TABLE reschedule_history (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  appointment_id BIGINT NOT NULL,
+  old_date DATE NOT NULL,
+  old_time TIME NOT NULL,
+  new_date DATE NOT NULL,
+  new_time TIME NOT NULL,
+  fee INT NOT NULL,
+  rescheduled_date DATE NOT NULL,
+  CONSTRAINT fk_reschedule_history_appointment FOREIGN KEY (appointment_id) REFERENCES appointments(id)
+);
+
 -- Default system date (CLINICQ_TODAY): 2026-12-23
 
 INSERT INTO doctors (id, name, specialty, consultation_fee) VALUES
